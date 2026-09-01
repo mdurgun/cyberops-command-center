@@ -1,0 +1,19 @@
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+(function(){
+ const root=document.documentElement;
+ const theme=localStorage.getItem('cyberops-theme')||'dark'; root.dataset.theme=theme;
+ const icon=()=>document.querySelector('#themeToggle i');
+ function paint(){if(icon()) icon().className=root.dataset.theme==='light'?'bi bi-moon-stars-fill':'bi bi-sun-fill';}
+ document.querySelector('#themeToggle')?.addEventListener('click',()=>{const next=root.dataset.theme==='light'?'dark':'light';root.dataset.theme=next;localStorage.setItem('cyberops-theme',next);paint();window.dispatchEvent(new Event('cyberops-theme-changed'));}); paint();
+ document.querySelectorAll('.lang-btn').forEach(btn=>btn.addEventListener('click',async()=>{const lang=btn.dataset.lang;document.documentElement.lang=lang;document.querySelectorAll('.lang-btn').forEach(x=>x.classList.toggle('active',x===btn));localStorage.setItem('cyberops-lang',lang);try{await fetch('/settings/language',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'lang='+encodeURIComponent(lang)});window.location.reload()}catch(e){}}));
+ const dict={tr:{all_systems:'Tüm sistemler çalışıyor',workspace:'ÇALIŞMA ALANI',overview:'Genel Bakış',incidents:'Olaylar',security_events:'Güvenlik Olayları',assets:'Varlıklar',vulnerabilities:'Zafiyetler',intelligence:'İSTİHBARAT',threat_intel:'Tehdit İstihbaratı',platform:'PLATFORM',integrations:'Entegrasyonlar',audit_logs:'Denetim Kayıtları',reports:'Raporlar'},en:{all_systems:'All systems operational',workspace:'WORKSPACE',overview:'Overview',incidents:'Incidents',security_events:'Security Events',assets:'Assets',vulnerabilities:'Vulnerabilities',intelligence:'INTELLIGENCE',threat_intel:'Threat Intelligence',platform:'PLATFORM',integrations:'Integrations',audit_logs:'Audit Logs',reports:'Reports'}};
+ const stored=localStorage.getItem('cyberops-lang'); if(stored && stored!==document.documentElement.lang){fetch('/settings/language',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'lang='+stored}).then(()=>location.reload()).catch(()=>{});} 
+ const current=dict[document.documentElement.lang==='tr'?'tr':'en'];document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(current[k])el.textContent=current[k]});
+ document.querySelector('.mobile-menu')?.addEventListener('click',()=>document.querySelector('.sidebar')?.classList.toggle('open'));
+ const notif=document.querySelector('#notifToggle'),nm=document.querySelector('#notifMenu'); notif?.addEventListener('click',e=>{e.stopPropagation();nm?.classList.toggle('show');document.querySelector('#profileMenu')?.classList.remove('show')});
+ const prof=document.querySelector('#profileToggle'),pm=document.querySelector('#profileMenu'); prof?.addEventListener('click',e=>{e.stopPropagation();pm?.classList.toggle('show');nm?.classList.remove('show')}); document.addEventListener('click',()=>{nm?.classList.remove('show');pm?.classList.remove('show')});
+})();
+</script>
+<script src="/js/i18n.js"></script></body></html>

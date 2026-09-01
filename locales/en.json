@@ -1,0 +1,8 @@
+{
+  "dashboard": "Security Overview",
+  "incidents": "Incidents",
+  "assets": "Assets",
+  "events": "Security Events",
+  "integrations": "Integrations",
+  "reports": "Reports"
+}

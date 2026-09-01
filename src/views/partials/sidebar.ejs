@@ -1,0 +1,20 @@
+<aside class="sidebar">
+  <div class="brand-row"><div class="brand-mark"><i class="bi bi-shield-shaded"></i></div><div><div class="brand-name">CyberOps</div><div class="brand-sub">Security Operations Center</div></div></div>
+  <div class="tenant-card"><div class="tenant-icon"><i class="bi bi-building"></i></div><div class="tenant-copy"><span>MONITORING TENANT</span><strong><%= user.organizationName %></strong></div><i class="bi bi-chevron-down tenant-arrow"></i></div>
+  <nav class="sidebar-nav">
+    <div class="nav-section" data-i18n="workspace">WORKSPACE</div>
+    <a class="nav-link <%= path.startsWith('/dashboard')?'active':'' %>" href="/dashboard"><i class="bi bi-grid-1x2-fill"></i><span data-i18n="overview">Overview</span></a>
+    <a class="nav-link <%= path.startsWith('/incidents')?'active':'' %>" href="/incidents"><i class="bi bi-shield-exclamation"></i><span data-i18n="incidents">Incidents</span></a>
+    <a class="nav-link <%= path.startsWith('/events')?'active':'' %>" href="/events"><i class="bi bi-activity"></i><span data-i18n="security_events">Security Events</span></a>
+    <a class="nav-link <%= path.startsWith('/assets')?'active':'' %>" href="/assets"><i class="bi bi-hdd-network"></i><span data-i18n="assets">Assets</span></a>
+    <a class="nav-link <%= path.startsWith('/vulnerabilities')?'active':'' %>" href="/vulnerabilities"><i class="bi bi-bug"></i><span data-i18n="vulnerabilities">Vulnerabilities</span></a>
+    <div class="nav-section" data-i18n="intelligence">INTELLIGENCE</div>
+    <a class="nav-link <%= path.startsWith('/threat-intelligence')?'active':'' %>" href="/threat-intelligence"><i class="bi bi-crosshair2"></i><span data-i18n="threat_intel">Threat Intelligence</span></a>
+    <a class="nav-link <%= path.startsWith('/mitre')?'active':'' %>" href="/mitre"><i class="bi bi-diagram-3"></i><span>MITRE ATT&amp;CK</span></a>
+    <div class="nav-section" data-i18n="platform">PLATFORM</div>
+    <a class="nav-link <%= path.startsWith('/integrations')?'active':'' %>" href="/integrations"><i class="bi bi-plug"></i><span data-i18n="integrations">Integrations</span></a>
+    <a class="nav-link <%= path.startsWith('/audit-logs')?'active':'' %>" href="/audit-logs"><i class="bi bi-journal-text"></i><span data-i18n="audit_logs">Audit Logs</span></a>
+    <a class="nav-link <%= path.startsWith('/reports')?'active':'' %>" href="/reports"><i class="bi bi-bar-chart-line"></i><span data-i18n="reports">Reports</span></a>
+  </nav>
+  <div class="sidebar-footer"><div class="sensor-status"><div><span class="live-dot"></span> Sensor network</div><strong>ONLINE</strong></div><div class="user-mini"><div class="avatar"><%= user.name.slice(0,1).toUpperCase() %></div><div class="user-mini-copy"><strong><%= user.name %></strong><span><%= user.role %></span></div><form method="post" action="/logout"><button class="icon-btn" title="Sign out"><i class="bi bi-box-arrow-right"></i></button></form></div></div>
+</aside>

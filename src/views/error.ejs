@@ -1,0 +1,3 @@
+<%- include("partials/header", { title: `Error ${code || ''}` }) %>
+<div class="error-shell"><div class="error-card"><div class="error-code"><%= code || 500 %></div><h1>Something went wrong</h1><p class="muted"><%= message || "Unexpected server error." %></p><a class="btn btn-primary" href="<%= user ? '/dashboard' : '/login' %>">Return to CyberOps</a></div></div>
+<%- include("partials/footer") %>
